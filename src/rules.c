@@ -14,14 +14,11 @@ int countNeighboursAlive(Cell **grid, int row, int col)
 {
     int count = 0;
 
-    /*
-     * On parcourt le carré 3x3 centré sur la cellule :
-     *   (-1,-1) (-1,0) (-1,+1)
-     *   ( 0,-1)   X    ( 0,+1)
-     *   (+1,-1) (+1,0) (+1,+1)
-     */
     for (int i = row - 1; i <= row + 1; i++) {
         for (int j = col - 1; j <= col + 1; j++) {
+            /* AJOUT : on ignore la cellule elle-même */
+            if (i == row && j == col) continue; 
+
             if (i >= 0 && j >= 0 && i < GRID_SIZE && j < GRID_SIZE) {
                 if (grid[i][j].status == ALIVE) {
                     count++;
@@ -45,19 +42,28 @@ int nextState(int status, int neighboursAlive)
 
 int nextGeneration(Cell **grid)
 {
-    /* On calcule la génération suivante à partir d'une copie figée */
-    Cell **snapshot = copyGrid(grid);
-    if (snapshot == NULL) {
+    /* 1. On crée une grille temporaire pour stocker le résultat */
+    Cell **nextGrid = createEmptyGrid();
+    if (nextGrid == NULL) {
         return -1;
     }
 
+    /* 2. On calcule la génération suivante sans écraser la grille actuelle */
     for (int i = 0; i < GRID_SIZE; i++) {
         for (int j = 0; j < GRID_SIZE; j++) {
-            int neighbours = countNeighboursAlive(snapshot, i, j);
-            grid[i][j].status = nextState(snapshot[i][j].status, neighbours);
+            int neighbours = countNeighboursAlive(grid, i, j);
+            nextGrid[i][j].status = nextState(grid[i][j].status, neighbours);
         }
     }
 
-    freeGrid(snapshot);
+    /* 3. On copie le résultat dans la grille d'origine */
+    for (int i = 0; i < GRID_SIZE; i++) {
+        for (int j = 0; j < GRID_SIZE; j++) {
+            grid[i][j] = nextGrid[i][j];
+        }
+    }
+
+    /* 4. On libère la grille temporaire */
+    freeGrid(nextGrid);
     return 0;
 }
