@@ -23,5 +23,6 @@ Cell **copyGrid(Cell **source);
 void freeGrid(Cell **grid);
 
 int countAliveCells(Cell **grid);
+int gridsAreEqual(Cell **a, Cell **b);
 
 #endif
