@@ -1,0 +1,15 @@
+# Fichiers objets et exécutables
+*.o
+*.out
+*.exe
+gameoflife
+test_rules
+
+# Debug
+*.dSYM/
+
+# Fichiers système / éditeurs
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
