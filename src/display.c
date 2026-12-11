@@ -24,9 +24,9 @@ void printMenu(void)
 {
     printf("\n");
     printf("1 - Génération suivante\n");
+    printf("2 - Avancer de N générations\n");
     printf("0 - Quitter\n");
 }
-
 int askInt(const char *question)
 {
     char buffer[64];
